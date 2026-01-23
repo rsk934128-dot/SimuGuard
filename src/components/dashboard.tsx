@@ -15,15 +15,15 @@ export default function Dashboard() {
     <div className="flex-1 space-y-4 p-4 pt-6 md:p-8">
       <div className="flex items-center justify-between space-y-2">
         <h1 className="font-headline text-2xl font-bold uppercase tracking-tight">
-          Cybersecurity Simulation Doctrine
+          CYBERSECURITY SIMULATION DOCTRINE REPOSITORY
         </h1>
         <Clock />
       </div>
       <Tabs defaultValue="detection" className="space-y-4">
         <TabsList>
-          <TabsTrigger value="simulation">Simulation</TabsTrigger>
-          <TabsTrigger value="governance">Governance</TabsTrigger>
-          <TabsTrigger value="detection">AI Detection</TabsTrigger>
+          <TabsTrigger value="simulation">Simulation Execution</TabsTrigger>
+          <TabsTrigger value="governance">Defense Governance</TabsTrigger>
+          <TabsTrigger value="detection">AI Detection Logic</TabsTrigger>
           <TabsTrigger value="audit">Audit Trail</TabsTrigger>
         </TabsList>
         <TabsContent value="simulation" className="space-y-4">
