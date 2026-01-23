@@ -7,6 +7,7 @@ import {
 import SimulationView from '@/components/simulation/simulation-view';
 import GovernanceView from '@/components/governance/governance-view';
 import AuditView from '@/components/audit/audit-view';
+import AiDetectionView from '@/components/detection/ai-detection-view';
 import { Clock } from '@/components/ui/clock';
 
 export default function Dashboard() {
@@ -14,14 +15,15 @@ export default function Dashboard() {
     <div className="flex-1 space-y-4 p-4 pt-6 md:p-8">
       <div className="flex items-center justify-between space-y-2">
         <h1 className="font-headline text-2xl font-bold uppercase tracking-tight">
-          DEFENSE GOVERNANCE & STRATEGY
+          Cybersecurity Simulation Doctrine
         </h1>
         <Clock />
       </div>
-      <Tabs defaultValue="governance" className="space-y-4">
+      <Tabs defaultValue="detection" className="space-y-4">
         <TabsList>
           <TabsTrigger value="simulation">Simulation</TabsTrigger>
           <TabsTrigger value="governance">Governance</TabsTrigger>
+          <TabsTrigger value="detection">AI Detection</TabsTrigger>
           <TabsTrigger value="audit">Audit Trail</TabsTrigger>
         </TabsList>
         <TabsContent value="simulation" className="space-y-4">
@@ -29,6 +31,9 @@ export default function Dashboard() {
         </TabsContent>
         <TabsContent value="governance" className="space-y-4">
           <GovernanceView />
+        </TabsContent>
+        <TabsContent value="detection" className="space-y-4">
+          <AiDetectionView />
         </TabsContent>
         <TabsContent value="audit" className="space-y-4">
           <AuditView />
