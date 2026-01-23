@@ -1,4 +1,4 @@
-import DefenseGovernancePanel from '@/components/dashboard-panels/defense-governance-panel';
+import FeatureTaxonomyPanel from '@/components/dashboard-panels/feature-taxonomy-panel';
 import AiDetectionPanel from '@/components/dashboard-panels/ai-detection-panel';
 import SimulationExecutionPanel from '@/components/dashboard-panels/simulation-execution-panel';
 import { Clock } from '@/components/ui/clock';
@@ -10,13 +10,13 @@ export default function Dashboard() {
     <div className="flex flex-col flex-1 p-4 pt-6 space-y-4 md:p-8">
       <div className="flex items-center justify-between space-y-2">
         <h1 className="text-2xl font-bold tracking-tight uppercase font-headline">
-          CYBERSECURITY SIMULATION DOCTRINE REPOSITORY
+          AI DETECTION LOGIC REPOSITORY
         </h1>
         <Clock />
       </div>
 
       <div className="grid flex-grow grid-cols-1 gap-6 md:grid-cols-3">
-        <DefenseGovernancePanel />
+        <FeatureTaxonomyPanel />
         <AiDetectionPanel />
         <SimulationExecutionPanel />
       </div>

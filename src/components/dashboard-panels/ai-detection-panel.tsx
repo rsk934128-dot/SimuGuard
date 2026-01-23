@@ -13,7 +13,7 @@ export default function AiDetectionPanel() {
     return (
         <Card className="bg-card/50 backdrop-blur-sm h-full flex flex-col border-primary/20">
             <CardHeader>
-                <CardTitle className="text-lg font-light tracking-wider">AI Detection Logic</CardTitle>
+                <CardTitle className="text-lg font-light tracking-wider">Mathematical Thresholds</CardTitle>
             </CardHeader>
             <CardContent className="flex-grow flex flex-col justify-between space-y-4">
                 <div>
@@ -36,7 +36,8 @@ export default function AiDetectionPanel() {
                 <div className="flex items-center justify-between">
                     <div className="space-y-2">
                         <p className="text-sm font-semibold">Feature Taxonomy</p>
-                        <p className="text-xs text-muted-foreground">Correlates diverse telemetry</p>
+                        <p className="text-xs text-muted-foreground">1-to-many relationship</p>
+                        <p className="text-xs text-muted-foreground">1-1 attribution</p>
                         <p className="text-sm font-semibold mt-4">Auditability</p>
                          <p className="font-mono text-sm text-primary">I = 0.85 * 3S + 8/n = V</p>
                     </div>
