@@ -38,6 +38,20 @@ export const attackScenarios: AttackScenario[] = [
     defense: 'Email filtering & user training',
     response: 'Quarantine emails & alert SOC',
   },
+  {
+    id: 'cloud-takeover',
+    name: 'Cloud Instance Takeover',
+    description: 'An attacker gains control of a cloud compute instance through stolen credentials or vulnerabilities.',
+    defense: 'MFA on cloud consoles, IAM principal monitoring',
+    response: 'Revoke credentials & snapshot instance',
+  },
+  {
+    id: 'supply-chain-injection',
+    name: 'Supply Chain Injection',
+    description: 'Malicious code is inserted into a trusted software package or dependency.',
+    defense: 'Software bill of materials (SBOM) analysis',
+    response: 'Isolate affected systems & patch',
+  },
 ];
 
 export const governanceMatrixSchema = z.object({
