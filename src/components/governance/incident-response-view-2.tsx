@@ -1,14 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ListChecks, GitBranch } from 'lucide-react';
+import { ListChecks, GitBranch, Shield } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export default function IncidentResponseView2() {
   return (
-    <Card className="h-full">
+    <Card className="h-full flex flex-col">
       <CardHeader>
         <CardTitle>Incident Response</CardTitle>
         <CardDescription>Secondary protocols & playbooks</CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col space-y-4 p-6">
+      <CardContent className="flex flex-1 flex-col space-y-4 p-6">
         <div className="flex items-center justify-center h-40 border-2 border-dashed rounded-lg p-4">
             <div className="text-center">
                 <GitBranch className="mx-auto h-10 w-10 text-muted-foreground" />
@@ -23,6 +24,13 @@ export default function IncidentResponseView2() {
                 <li>Business Email Compromise</li>
                 <li>Encrypt on Threat/Rest</li>
             </ul>
+        </div>
+        <div className="flex-grow" />
+         <div>
+            <Button variant="outline" className="w-full justify-center">
+                <Shield className="mr-2 h-4 w-4" />
+                অসংগতিপূর্ণ ঝুঁকি ও নামকরণ
+            </Button>
         </div>
       </CardContent>
     </Card>

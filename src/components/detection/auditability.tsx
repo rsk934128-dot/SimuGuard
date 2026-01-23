@@ -1,15 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { GitBranch, ListChecks, Play, Pause, FastForward } from 'lucide-react';
+import { GitBranch, ListChecks, Play, Pause, FastForward, Lightbulb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function Auditability() {
   return (
-    <Card>
+    <Card className="flex flex-col">
       <CardHeader>
         <CardTitle>Governance Layers</CardTitle>
         <CardDescription>Ensuring transparent and verifiable AI decisions.</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-6">
+      <CardContent className="flex flex-1 flex-col space-y-6">
         <div className="flex flex-col items-center justify-center text-center p-4 border-2 border-dashed rounded-lg">
             <GitBranch className="h-12 w-12 text-muted-foreground" />
             <p className="mt-4 text-sm text-muted-foreground">Decision Tree Placeholder</p>
@@ -33,6 +33,14 @@ export default function Auditability() {
             <Button variant="ghost" size="icon">
                 <FastForward className="h-5 w-5" />
             </Button>
+        </div>
+        <div className="flex-grow" />
+        <div>
+            <Button variant="outline" className="w-full justify-center">
+                <Lightbulb className="mr-2 h-4 w-4" />
+                Dynamic AI Suggestions
+            </Button>
+            <p className="text-xs text-center text-muted-foreground mt-2">ডায়নামিক AI সাজেশন</p>
         </div>
       </CardContent>
     </Card>
