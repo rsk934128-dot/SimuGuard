@@ -21,10 +21,10 @@ export default function Dashboard() {
       </div>
       <Tabs defaultValue="detection" className="space-y-4">
         <TabsList>
-          <TabsTrigger value="simulation">Simulation Execution</TabsTrigger>
-          <TabsTrigger value="governance">Defense Governance</TabsTrigger>
-          <TabsTrigger value="detection">AI Detection Logic</TabsTrigger>
-          <TabsTrigger value="audit">Audit Trail</TabsTrigger>
+          <TabsTrigger value="simulation">Simulation Resources</TabsTrigger>
+          <TabsTrigger value="governance">Governance & Strategy</TabsTrigger>
+          <TabsTrigger value="detection">Detection Logic</TabsTrigger>
+          <TabsTrigger value="audit">Audit & Compliance</TabsTrigger>
         </TabsList>
         <TabsContent value="simulation" className="space-y-4">
           <SimulationView />

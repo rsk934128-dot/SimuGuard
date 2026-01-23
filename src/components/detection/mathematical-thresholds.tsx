@@ -18,7 +18,7 @@ export default function MathematicalThresholds() {
   return (
     <Card>
         <CardHeader>
-            <CardTitle>Mathematical Thresholds</CardTitle>
+            <CardTitle>Detection Thresholds</CardTitle>
             <CardDescription>Quantitative triggers for anomaly detection.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">

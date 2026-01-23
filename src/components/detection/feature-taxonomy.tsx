@@ -1,36 +1,21 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { UserCheck, Network, Activity, Cloud, FileCode, Terminal } from 'lucide-react';
+import { LineChart, Search, BrainCircuit } from 'lucide-react';
 
 const features = [
     {
-        icon: UserCheck,
-        title: 'User Behavior (Login Velocity, MFA)',
-        description: 'Analyzes login patterns and multi-factor authentication events.',
+        icon: LineChart,
+        title: 'Signal Correlation',
+        description: 'Correlates diverse telemetry streams to identify complex attack patterns.',
     },
     {
-        icon: Network,
-        title: 'Network Plaintext Exposure',
-        description: 'Detects credentials and sensitive data in unencrypted traffic.',
+        icon: Search,
+        title: 'Pattern Analysis',
+        description: 'Scrutinizes data for known signatures and anomalous deviations.',
     },
     {
-        icon: Activity,
-        title: 'Network Telemetry Entropy',
-        description: 'Measures randomness to identify encrypted or obfuscated data channels.',
-    },
-    {
-        icon: Cloud,
-        title: 'Cloud Configuration Drift',
-        description: 'Monitors for unauthorized changes in cloud security policies.',
-    },
-    {
-        icon: FileCode,
-        title: 'Endpoint Process & File Access',
-        description: 'Tracks process execution and file system interactions for anomalies.',
-    },
-    {
-        icon: Terminal,
-        title: 'Endpoint Commandline Activity',
-        description: 'Scrutinizes shell commands for suspicious execution patterns.',
+        icon: BrainCircuit,
+        title: 'Heuristic Modeling',
+        description: 'Employs adaptive algorithms to predict and identify novel threat vectors.',
     },
 ];
 
@@ -38,8 +23,8 @@ export default function FeatureTaxonomy() {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Feature Taxonomy</CardTitle>
-                <CardDescription>Input signals for the detection model.</CardDescription>
+                <CardTitle>Core Logic</CardTitle>
+                <CardDescription>The foundational pillars of the AI detection engine.</CardDescription>
             </CardHeader>
             <CardContent>
                 <ul className="space-y-4">

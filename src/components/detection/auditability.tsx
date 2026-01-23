@@ -1,11 +1,12 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { GitBranch, ListChecks } from 'lucide-react';
+import { GitBranch, ListChecks, Play, Pause, FastForward } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export default function Auditability() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Auditability</CardTitle>
+        <CardTitle>Governance Layers</CardTitle>
         <CardDescription>Ensuring transparent and verifiable AI decisions.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -21,6 +22,17 @@ export default function Auditability() {
                 <li>Declarative actions for model retraining</li>
                 <li>Auto-generated compliance reports</li>
             </ul>
+        </div>
+        <div className="flex items-center justify-center space-x-2">
+            <Button variant="ghost" size="icon">
+                <Play className="h-5 w-5" />
+            </Button>
+            <Button variant="ghost" size="icon">
+                <Pause className="h-5 w-5" />
+            </Button>
+            <Button variant="ghost" size="icon">
+                <FastForward className="h-5 w-5" />
+            </Button>
         </div>
       </CardContent>
     </Card>
