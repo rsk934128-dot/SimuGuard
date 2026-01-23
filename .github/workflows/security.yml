@@ -1,0 +1,58 @@
+name: Security Scan
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  schedule:
+    - cron: '0 0 * * 0' # weekly scan
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run npm audit
+        run: npm audit --json > audit-report.json || true
+
+      - name: Run Trivy scan
+        uses: aquasecurity/trivy-action@0.12.0
+        with:
+          scan-type: fs
+          ignore-unfixed: true
+          format: table
+          output: trivy-report.txt
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v3
+        with:
+          name: security-reports
+          path: |
+            audit-report.json
+            trivy-report.txt
+
+      - name: Fail on high severity
+        run: |
+          if grep -q '"severity":"high"' audit-report.json; then
+            echo "High severity vulnerabilities found in npm audit!"
+            exit 1
+          fi
+          if grep -q 'HIGH' trivy-report.txt; then
+            echo "High severity vulnerabilities found in Trivy scan!"
+            exit 1
+          fi
+          if grep -q 'CRITICAL' trivy-report.txt; then
+            echo "Critical severity vulnerabilities found in Trivy scan!"
+            exit 1
+          fi

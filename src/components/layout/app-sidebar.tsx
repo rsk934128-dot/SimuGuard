@@ -1,0 +1,95 @@
+'use client';
+
+import {
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarGroup,
+} from '@/components/ui/sidebar';
+import {
+  Shield,
+  LayoutGrid,
+  FileText,
+  Settings,
+  ChevronDown,
+} from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Image from 'next/image';
+
+export default function AppSidebar() {
+  const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
+
+  return (
+    <>
+      <SidebarHeader>
+        <div className="flex items-center gap-2">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <Shield className="h-6 w-6" />
+          </div>
+          <div className="flex flex-col">
+            <h2 className="font-headline text-lg font-semibold tracking-tight">
+              SimuGuard
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              v1.0.0
+            </p>
+          </div>
+        </div>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="#" isActive>
+                <LayoutGrid />
+                <span>Dashboard</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <FileText />
+                <span>Documentation</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="#">
+                <Settings />
+                <span>Settings</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter>
+        <div className="flex w-full items-center justify-between rounded-lg p-2 hover:bg-sidebar-accent">
+          <div className="flex items-center gap-3">
+            <Avatar className="h-8 w-8">
+              {userAvatar && (
+                 <Image
+                    src={userAvatar.imageUrl}
+                    alt={userAvatar.description}
+                    width={40}
+                    height={40}
+                    data-ai-hint={userAvatar.imageHint}
+                  />
+              )}
+              <AvatarFallback>S</AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col">
+              <span className="text-sm font-semibold">Sheikh</span>
+              <span className="text-xs text-muted-foreground">
+                Auditor
+              </span>
+            </div>
+          </div>
+          <ChevronDown className="h-4 w-4 text-muted-foreground" />
+        </div>
+      </SidebarFooter>
+    </>
+  );
+}
