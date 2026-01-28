@@ -6,7 +6,7 @@ export default function MarketplacePage() {
       <div className="flex flex-col space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">Scenario Marketplace / সিনারিও মার্কেটপ্লেস</h1>
         <p className="text-muted-foreground">
-          Discover new attack scenarios from top security researchers to enhance your simulation library. / আপনার সিমুলেশন লাইব্রেরি উন্নত করতে শীর্ষ নিরাপত্তা গবেষকদের থেকে নতুন আক্রমণ পরিস্থিতি আবিষ্কার করুন।
+          Discover scenarios from top researchers or contribute your own and earn commissions. / শীর্ষ গবেষকদের থেকে সিনারিও আবিষ্কার করুন বা আপনার নিজের অবদান রাখুন এবং কমিশন উপার্জন করুন।
         </p>
       </div>
       <MarketplaceView />

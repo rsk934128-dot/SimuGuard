@@ -3,7 +3,7 @@
 import { marketplaceScenarios } from '@/lib/data';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { AlertTriangle, UserX, DatabaseZap, Router, PlusCircle } from 'lucide-react';
+import { AlertTriangle, UserX, DatabaseZap, Router, PlusCircle, UploadCloud, ArrowRight } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import * as React from 'react';
 
@@ -43,6 +43,23 @@ export default function MarketplaceView() {
                         </Card>
                     );
                 })}
+                <Card className="flex flex-col items-center justify-center text-center bg-primary/10 border-primary/30 border-2 border-dashed hover:bg-primary/20 hover:border-primary/40 transition-all">
+                    <CardHeader className="items-center">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 text-primary mb-2">
+                            <UploadCloud className="h-6 w-6" />
+                        </div>
+                        <CardTitle>Become a Contributor / অবদানকারী হোন</CardTitle>
+                        <CardDescription>Publish your scenarios and get rewarded. / আপনার সিনারিও প্রকাশ করুন এবং পুরস্কৃত হোন।</CardDescription>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                        <p className="text-sm text-muted-foreground">Share your expertise with the community. We offer a competitive commission on every sale. / সম্প্রদায়ের সাথে আপনার দক্ষতা শেয়ার করুন। আমরা প্রতিটি বিক্রয়ের উপর একটি প্রতিযোগিতামূলক কমিশন অফার করি।</p>
+                    </CardContent>
+                    <CardFooter>
+                        <Button>
+                            Learn More / আরও জানুন <ArrowRight className="ml-2 h-4 w-4" />
+                        </Button>
+                    </CardFooter>
+                </Card>
             </div>
         </div>
     );
