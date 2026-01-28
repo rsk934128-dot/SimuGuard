@@ -1,0 +1,129 @@
+/**
+ * Core Philosophy: This ruleset enforces a strict user-ownership model. All data is
+ * considered private to the user who created it, and access is controlled based on
+ * the authenticated user's ID matching the ID in the document path. This provides
+ * strong security guarantees and excellent performance.
+ *
+ * Data Structure: All data is organized hierarchically under the `/users/{userId}`
+ * path. This structure ensures that a user's private data, such as their profile,
+ * sessions, and API keys, are stored in a segregated, private data tree that only
+ * they can access.
+ *
+ * Key Security Decisions:
+ * - No Global Access: There are no top-level collections that are readable by all
+ *   users. Listing the entire set of users is explicitly disallowed.
+ * - Path-Based Authorization: All authorization decisions are made by comparing the
+ *   `request.auth.uid` with the `{userId}` wildcard in the document path. This avoids
+ *   slow and costly `get()` calls to other documents for authorization checks.
+ * - Secure By Default: The rules deny access by default. Any subcollection not
+ *   explicitly defined with its own rules is not accessible. Write operations are
+ *   always protected.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper Functions for Authorization and Validation
+
+    /**
+     * Checks if a user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the currently authenticated user is the owner of the document,
+     * based on the userId in the path.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks if the authenticated user is the owner of an existing document.
+     * CRITICAL: Used for all update and delete operations to prevent modifying
+     * or deleting documents that do not exist.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * Validates that a user is creating their own root user document and that
+     * the document's internal 'id' field matches the document ID in the path.
+     */
+    function isCreatingOwnUserDoc(userId) {
+      return isOwner(userId) && request.resource.data.id == userId;
+    }
+
+    /**
+     * Validates that a user is updating their own root user document and that
+     * the 'id' field remains unchanged.
+     */
+    function isUpdatingOwnUserDoc(userId) {
+      return isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+    }
+
+    /**
+     * Validates that a user is creating a subcollection document (e.g., a Session)
+     * and that its internal 'userId' field correctly points back to them.
+     */
+    function isCreatingOwnSubDoc(userId) {
+      return isOwner(userId) && request.resource.data.userId == userId;
+    }
+
+    /**
+     * Validates that a user is updating their own subcollection document and that
+     * the 'userId' field, which links it to the parent, remains unchanged.
+     */
+    function isUpdatingOwnSubDoc(userId) {
+      return isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+    }
+
+    /**
+     * @description Controls access to a user's own profile document.
+     * @path /users/{userId}
+     * @allow A signed-in user (auth.uid='user123') reading their own document at `/users/user123`. (get)
+     * @deny A signed-in user (auth.uid='user456') trying to read another user's document at `/users/user123`. (get)
+     * @principle Restricts access to a user's own data tree.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false; // CRITICAL: Prevents anyone from listing all user documents.
+      allow create: if isCreatingOwnUserDoc(userId);
+      allow update: if isUpdatingOwnUserDoc(userId);
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Controls access to a user's login sessions.
+       * @path /users/{userId}/sessions/{sessionId}
+       * @allow A signed-in user (auth.uid='user123') listing all their sessions at `/users/user123/sessions`. (list)
+       * @deny A signed-in user (auth.uid='user456') creating a session at `/users/user123/sessions`. (create)
+       * @principle Enforces document ownership for all operations within a user's private subcollection.
+       */
+      match /sessions/{sessionId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isCreatingOwnSubDoc(userId);
+        allow update: if isUpdatingOwnSubDoc(userId);
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Controls access to a user's API keys.
+       * @path /users/{userId}/apiKeys/{apiKeyId}
+       * @allow A signed-in user (auth.uid='user123') deleting their own API key at `/users/user123/apiKeys/keyAbc`. (delete)
+       * @deny An anonymous user trying to read any API key. (get)
+       * @principle Enforces document ownership for all operations within a user's private subcollection.
+       */
+      match /apiKeys/{apiKeyId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isCreatingOwnSubDoc(userId);
+        allow update: if isUpdatingOwnSubDoc(userId);
+        allow delete: if isExistingOwner(userId);
+      }
+    }
+  }
+}

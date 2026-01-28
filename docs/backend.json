@@ -1,0 +1,188 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the SimuGuard application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "The username of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the user."
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the user within the application (e.g., administrator, analyst, read-only)."
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "firstName",
+        "lastName",
+        "role"
+      ]
+    },
+    "Session": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Session",
+      "type": "object",
+      "description": "Represents a user's session within the SimuGuard application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Session entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Session)"
+        },
+        "loginTime": {
+          "type": "string",
+          "description": "The date and time when the session started.",
+          "format": "date-time"
+        },
+        "logoutTime": {
+          "type": "string",
+          "description": "The date and time when the session ended. Null if the session is still active.",
+          "format": "date-time"
+        },
+        "ipAddress": {
+          "type": "string",
+          "description": "The IP address from which the session originated."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "loginTime",
+        "ipAddress"
+      ]
+    },
+    "ApiKey": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ApiKey",
+      "type": "object",
+      "description": "Represents an API key that can be used to authenticate with the SimuGuard API.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ApiKey entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N ApiKey)"
+        },
+        "keyHash": {
+          "type": "string",
+          "description": "A secure hash of the API key."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "The date and time when the API key was created.",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "The date and time when the API key expires. Null if the key does not expire.",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the API key's purpose."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "keyHash",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user data. Path-based ownership ensures users can only access their own data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/sessions/{sessionId}",
+        "definition": {
+          "entityName": "Session",
+          "schema": {
+            "$ref": "#/backend/entities/Session"
+          },
+          "description": "Stores session data for a specific user. Path-based ownership enforces that a user can only access their own sessions.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "sessionId",
+              "description": "The unique identifier of the session."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/apiKeys/{apiKeyId}",
+        "definition": {
+          "entityName": "ApiKey",
+          "schema": {
+            "$ref": "#/backend/entities/ApiKey"
+          },
+          "description": "Stores API keys for a specific user. Path-based ownership ensures users can only manage their own API keys.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "apiKeyId",
+              "description": "The unique identifier of the API key."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to follow best practices for security, scalability, and debuggability, prioritizing Authorization Independence and Structural Segregation.\n\n1.  **Users (Private Data):** User data is stored under `/users/{userId}`. This ensures path-based ownership, meaning a user can only access their own data. This is highly secure and simplifies security rules.\n2.  **Sessions (User 1:N Sessions):** Session data is stored under `/users/{userId}/sessions/{sessionId}`.  This structure maintains a clear hierarchy, indicating that sessions belong to a specific user, which simplifies rules for managing user sessions.\n3.  **API Keys (User 1:N ApiKey):** API keys are stored under `/users/{userId}/apiKeys/{apiKeyId}`. This structure maintains a clear hierarchy, indicating that API keys belong to a specific user, and it simplifies rules for managing API keys.\n\n**Authorization Independence and QAPs:**\n\n*   The structure avoids hierarchical authorization dependencies (`get()`). All authorization is based on `request.auth.uid` and path-based ownership, or DBAC (Database enforced access control).\n*   The structure enables secure `list` operations via structural segregation.  Each collection has a homogeneous security posture, and rules can easily filter based on the user ID in the path."
+  }
+}
