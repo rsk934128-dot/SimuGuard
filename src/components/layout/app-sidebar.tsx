@@ -17,6 +17,7 @@ import {
   Home,
   ChevronDown,
   Store,
+  FileText,
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -67,6 +68,14 @@ export default function AppSidebar() {
                  <Link href="/dashboard/marketplace">
                   <Store />
                   <span>Marketplace</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/audit')}>
+                 <Link href="/dashboard/audit">
+                  <FileText />
+                  <span>Audit Trail</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

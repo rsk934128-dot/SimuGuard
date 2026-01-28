@@ -15,6 +15,8 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { auditLogs } from '@/lib/data';
+import { Button } from '@/components/ui/button';
+import { Download } from 'lucide-react';
 
 export default function AuditView() {
   const getStatusVariant = (status: 'Completed' | 'Failed' | 'In Progress') => {
@@ -25,11 +27,17 @@ export default function AuditView() {
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Simulation Audit Trail</CardTitle>
-        <CardDescription>
-          A verifiable log of all simulation activities for compliance and review.
-        </CardDescription>
+      <CardHeader className="flex flex-row items-center justify-between">
+        <div>
+            <CardTitle>Simulation Audit Trail</CardTitle>
+            <CardDescription>
+            A verifiable log of all simulation activities for compliance and review.
+            </CardDescription>
+        </div>
+        <Button>
+            <Download className="mr-2 h-4 w-4" />
+            Download PDF
+        </Button>
       </CardHeader>
       <CardContent>
         <Table>
