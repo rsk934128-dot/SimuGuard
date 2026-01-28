@@ -20,6 +20,7 @@ import {
   Store,
   FileText,
   Award,
+  CreditCard,
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -70,6 +71,14 @@ export default function AppSidebar() {
                  <Link href="/dashboard/marketplace">
                   <Store />
                   <span>Marketplace / মার্কেটপ্লেস</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/billing')}>
+                 <Link href="/dashboard/billing">
+                  <CreditCard />
+                  <span>Billing / বিলিং</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
