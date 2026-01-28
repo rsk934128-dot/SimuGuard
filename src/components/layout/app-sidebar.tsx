@@ -21,6 +21,7 @@ import {
   FileText,
   Award,
   CreditCard,
+  Briefcase,
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -95,6 +96,14 @@ export default function AppSidebar() {
                  <Link href="/dashboard/certification">
                   <Award />
                   <span>Certification / সার্টিফিকেশন</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/services')}>
+                 <Link href="/dashboard/services">
+                  <Briefcase />
+                  <span>Services / পরিষেবা</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

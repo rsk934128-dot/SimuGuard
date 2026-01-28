@@ -35,6 +35,12 @@
       "description": "Promotional image for the certification page.",
       "imageUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1200&h=800&fit=crop",
       "imageHint": "person working"
+    },
+    {
+      "id": "services-promo",
+      "description": "Promotional image for professional services.",
+      "imageUrl": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1200&h=800&fit=crop",
+      "imageHint": "team meeting"
     }
   ]
 }
