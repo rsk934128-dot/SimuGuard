@@ -5,6 +5,24 @@
       "description": "User avatar for the sidebar profile.",
       "imageUrl": "https://images.unsplash.com/photo-1521146764736-56c929d59c83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBmYWNlfGVufDB8fHx8MTc2OTE2ODMzOXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person face"
+    },
+    {
+      "id": "banner-governance",
+      "description": "Banner image for defense governance and strategy.",
+      "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&h=600&fit=crop",
+      "imageHint": "circuit board"
+    },
+    {
+      "id": "banner-ai",
+      "description": "Banner image for AI detection logic.",
+      "imageUrl": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=1200&h=600&fit=crop",
+      "imageHint": "abstract tech"
+    },
+    {
+      "id": "banner-simulation",
+      "description": "Banner image for simulation execution.",
+      "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&h=600&fit=crop",
+      "imageHint": "cyber security"
     }
   ]
 }

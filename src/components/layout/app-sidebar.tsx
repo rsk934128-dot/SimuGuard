@@ -1,7 +1,8 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import {
-  Sidebar,
   SidebarHeader,
   SidebarContent,
   SidebarFooter,
@@ -13,16 +14,16 @@ import {
 import {
   Shield,
   LayoutGrid,
-  FileText,
-  Settings,
+  Home,
   ChevronDown,
 } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
 
 export default function AppSidebar() {
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
+  const pathname = usePathname();
 
   return (
     <>
@@ -45,21 +46,19 @@ export default function AppSidebar() {
         <SidebarGroup>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton href="#" isActive>
-                <LayoutGrid />
-                <span>Dashboard</span>
+              <SidebarMenuButton asChild isActive={pathname === '/'}>
+                <Link href="/">
+                  <Home />
+                  <span>Home</span>
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <FileText />
-                <span>Documentation</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton href="#">
-                <Settings />
-                <span>Settings</span>
+              <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard')}>
+                 <Link href="/dashboard">
+                  <LayoutGrid />
+                  <span>Dashboard</span>
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
