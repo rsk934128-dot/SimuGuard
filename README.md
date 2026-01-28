@@ -6,6 +6,10 @@
 [![Security Scan](https://img.shields.io/badge/security-passing-orange)](.github/workflows/security.yml)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
+<p align="center">
+  <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&h=600&fit=crop" alt="Cybersecurity Simulation" data-ai-hint="cyber security">
+</p>
+
 **A Bilingual Cyber Governance Simulation & Training Framework.**  
 **একটি দ্বিভাষিক সাইবার গভর্নেন্স সিমুলেশন এবং প্রশিক্ষণ ফ্রেমওয়ার্ক।**
 
