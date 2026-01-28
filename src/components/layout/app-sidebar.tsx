@@ -16,6 +16,7 @@ import {
   LayoutGrid,
   Home,
   ChevronDown,
+  Store,
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -54,10 +55,18 @@ export default function AppSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard')}>
+              <SidebarMenuButton asChild isActive={pathname === '/dashboard'}>
                  <Link href="/dashboard">
                   <LayoutGrid />
                   <span>Dashboard</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/marketplace')}>
+                 <Link href="/dashboard/marketplace">
+                  <Store />
+                  <span>Marketplace</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

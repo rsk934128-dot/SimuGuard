@@ -145,3 +145,48 @@ export const auditLogs: AuditLog[] = [
     outcome: 'Malicious emails quarantined' 
   },
 ];
+
+export const marketplaceScenarioSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  description: z.string(),
+  author: z.string(),
+  price: z.string(),
+  icon: z.string(),
+});
+export type MarketplaceScenario = z.infer<typeof marketplaceScenarioSchema>;
+
+export const marketplaceScenarios: MarketplaceScenario[] = [
+  {
+    id: 'zero-day-exploit',
+    name: 'Zero-Day RCE Exploit',
+    description: 'A sophisticated simulation of a remote code execution attack exploiting an unknown vulnerability in common enterprise software.',
+    author: 'CrypT0_Knight',
+    price: '$999',
+    icon: 'AlertTriangle',
+  },
+  {
+    id: 'insider-threat',
+    name: 'Insider Data Exfiltration',
+    description: 'An authorized user exfiltrates sensitive customer data over an encrypted channel, bypassing DLP solutions.',
+    author: 'ShadowSec',
+    price: '$499',
+    icon: 'UserX',
+  },
+  {
+    id: 'sql-injection',
+    name: 'Advanced SQL Injection',
+    description: 'Evades WAFs to gain unauthorized access to the backend database and escalate privileges on the host server.',
+    author: 'DataReapers',
+    price: '$299',
+    icon: 'DatabaseZap',
+  },
+  {
+    id: 'bgp-hijack',
+    name: 'BGP Hijacking',
+    description: 'A network-level attack that maliciously reroutes internet traffic, leading to widespread outages or man-in-the-middle interception.',
+    author: 'NetShifters',
+    price: '$1299',
+    icon: 'Router',
+  },
+];
