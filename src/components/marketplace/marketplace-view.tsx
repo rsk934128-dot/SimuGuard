@@ -52,7 +52,7 @@ export default function MarketplaceView() {
                         <CardDescription>Publish your scenarios and get rewarded. / আপনার সিনারিও প্রকাশ করুন এবং পুরস্কৃত হোন।</CardDescription>
                     </CardHeader>
                     <CardContent className="flex-grow">
-                        <p className="text-sm text-muted-foreground">Share your expertise with the community. We offer a competitive commission on every sale. / সম্প্রদায়ের সাথে আপনার দক্ষতা শেয়ার করুন। আমরা প্রতিটি বিক্রয়ের উপর একটি প্রতিযোগিতামূলক কমিশন অফার করি।</p>
+                        <p className="text-sm text-muted-foreground">Share your expertise with the community and earn up to a 70% commission on every sale. / সম্প্রদায়ের সাথে আপনার দক্ষতা শেয়ার করুন এবং প্রতিটি বিক্রয়ের উপর ৭০% পর্যন্ত কমিশন উপার্জন করুন।</p>
                     </CardContent>
                     <CardFooter>
                         <Button>
