@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { attackScenarios, type AttackScenario } from '@/lib/data';
 import { Siren, ShieldCheck, Activity, CheckCircle, FileText } from 'lucide-react';
+import { suggestDefenseStrategies, type SuggestDefenseStrategiesOutput } from '@/ai/flows/ai-suggest-defense';
 
 import ScenariosPanel from './scenarios-panel';
 import CliPanel, { type SimulationStep } from './cli-panel';
@@ -13,6 +14,9 @@ export default function SimulationView() {
   const [isRunning, setIsRunning] = useState(false);
   const [progress, setProgress] = useState(0);
   const [results, setResults] = useState<SimulationStep[]>([]);
+  const [suggestions, setSuggestions] = useState<SuggestDefenseStrategiesOutput | null>(null);
+  const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false);
+
 
   const selectedScenario = attackScenarios.find(s => s.id === selectedScenarioId);
 
@@ -21,6 +25,8 @@ export default function SimulationView() {
 
     setIsRunning(true);
     setProgress(0);
+    setSuggestions(null);
+    setIsLoadingSuggestions(false);
     
     const initialSteps: SimulationStep[] = [
       { text: `Attack Injected: ${selectedScenario.name}`, icon: Siren, status: 'pending' },
@@ -31,6 +37,7 @@ export default function SimulationView() {
     ];
     setResults(initialSteps);
 
+    let finalResultsText = '';
     for (let i = 0; i < initialSteps.length; i++) {
       setResults(prev => prev.map((step, index) => index === i ? { ...step, status: 'pending' } : step));
       await new Promise(resolve => setTimeout(resolve, 700 + Math.random() * 300));
@@ -42,11 +49,28 @@ export default function SimulationView() {
             newResults[i].text = `Detection: AI anomaly score = ${anomalyScore} (High)`;
         }
         newResults[i].status = 'completed';
+        finalResultsText += `[${newResults[i].status.toUpperCase()}] ${newResults[i].text}\n`;
         return newResults;
       });
     }
 
     setIsRunning(false);
+
+    // Call AI for suggestions
+    setIsLoadingSuggestions(true);
+    try {
+        const aiSuggestions = await suggestDefenseStrategies({
+            attackType: selectedScenario.name,
+            networkTopology: 'Standard corporate network with a DMZ and internal zones.',
+            existingDefenses: selectedScenario.defense,
+            simulationResult: finalResultsText,
+        });
+        setSuggestions(aiSuggestions);
+    } catch (error) {
+        console.error("Failed to get AI suggestions:", error);
+    } finally {
+        setIsLoadingSuggestions(false);
+    }
   };
 
   const handleSelectScenario = (id: string) => {
@@ -54,6 +78,8 @@ export default function SimulationView() {
       setSelectedScenarioId(id);
       setProgress(0);
       setResults([]);
+      setSuggestions(null);
+      setIsLoadingSuggestions(false);
     }
   }
 
@@ -71,7 +97,10 @@ export default function SimulationView() {
         results={results}
         onRunSimulation={runSimulation}
       />
-      <IncidentResponsePanel />
+      <IncidentResponsePanel 
+        suggestions={suggestions}
+        isLoading={isLoadingSuggestions}
+      />
     </div>
   );
 }
