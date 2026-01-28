@@ -23,6 +23,18 @@
       "description": "Banner image for simulation execution.",
       "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&h=600&fit=crop",
       "imageHint": "cyber security"
+    },
+    {
+      "id": "certification-badge",
+      "description": "A badge for the certification program.",
+      "imageUrl": "https://images.unsplash.com/photo-1599508704512-2f19efd1e35f?q=80&w=1200&h=800&fit=crop",
+      "imageHint": "badge award"
+    },
+    {
+      "id": "certification-promo",
+      "description": "Promotional image for the certification page.",
+      "imageUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1200&h=800&fit=crop",
+      "imageHint": "person working"
     }
   ]
 }

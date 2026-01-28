@@ -1,3 +1,4 @@
+
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -18,6 +19,7 @@ import {
   ChevronDown,
   Store,
   FileText,
+  Award,
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -76,6 +78,14 @@ export default function AppSidebar() {
                  <Link href="/dashboard/audit">
                   <FileText />
                   <span>Audit Trail / অডিট ট্রেল</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/certification')}>
+                 <Link href="/dashboard/certification">
+                  <Award />
+                  <span>Certification / সার্টিফিকেশন</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
