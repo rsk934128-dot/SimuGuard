@@ -25,7 +25,7 @@ export default function ScenariosPanel({ selectedScenario, onSelectScenario, isR
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Scenarios</CardTitle>
+                <CardTitle>Scenarios / পরিস্থিতি</CardTitle>
             </CardHeader>
             <CardContent>
                 <div className="space-y-3">
@@ -52,7 +52,7 @@ export default function ScenariosPanel({ selectedScenario, onSelectScenario, isR
                                         aria-label={`Select ${scenario.name}`}
                                     />
                                     <Icon className="h-5 w-5 text-muted-foreground" />
-                                    <label htmlFor={`scenario-${scenario.id}`} className="font-medium text-sm cursor-pointer">{scenario.name}</label>
+                                    <label htmlFor={`scenario-${scenario.id}`} className="font-medium text-sm cursor-pointer">{scenario.nameBn} / {scenario.name}</label>
                                 </div>
                                 <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" disabled={isRunning}>
                                     <Plus className="h-4 w-4" />

@@ -23,14 +23,15 @@ type CliPanelProps = {
 }
 
 export default function CliPanel({ selectedScenario, progress, isRunning, results, onRunSimulation }: CliPanelProps) {
-    const command = `actovim init --scenario "${selectedScenario?.name || '...select scenario'}"`;
+    const scenarioName = selectedScenario ? `${selectedScenario.nameBn} / ${selectedScenario.name}` : '...select scenario';
+    const command = `actovim init --scenario "${scenarioName}"`;
     const runCommand = `actovim run --duration 300s`;
 
     return (
         <Card className="font-code bg-slate-900/70 text-green-300 border-green-300/20 backdrop-blur-sm">
             <CardHeader>
                 <CardTitle className="text-green-300 flex justify-between items-center">
-                    <span>CLI Usage</span>
+                    <span>CLI Usage / সিএলআই ব্যবহার</span>
                     <div className="flex gap-1.5">
                         <span className="w-2.5 h-2.5 rounded-full bg-red-500"></span>
                         <span className="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>

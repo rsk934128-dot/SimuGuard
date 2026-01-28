@@ -65,7 +65,7 @@ export default function HomePage() {
                       </Link>
                     </Button>
                     <Button asChild>
-                        <Link href="/dashboard">শুরু করুন</Link>
+                        <Link href="/dashboard">শুরু করুন / Get Started</Link>
                     </Button>
                 </nav>
             </div>
@@ -108,7 +108,7 @@ export default function HomePage() {
             </p>
             <Button asChild size="lg" className="mt-8">
               <Link href="/dashboard">
-                ড্যাশবোর্ড দেখুন <ArrowRight className="ml-2 h-5 w-5" />
+                ড্যাশবোর্ড দেখুন / View Dashboard <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
           </div>

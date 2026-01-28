@@ -10,7 +10,7 @@ export default function Dashboard() {
     <div className="flex flex-col flex-1 p-4 pt-6 space-y-4 md:p-8">
       <div className="flex items-center justify-between space-y-2">
         <h1 className="text-2xl font-bold tracking-tight uppercase font-headline">
-          AI DETECTION LOGIC REPOSITORY
+          AI Detection Logic Repository / এআই সনাক্তকরণ যুক্তি সংগ্রহস্থল
         </h1>
         <Clock />
       </div>
@@ -26,10 +26,10 @@ export default function Dashboard() {
             <Search className="w-6 h-6" />
         </Button>
         <Button variant="outline" className="h-12 px-6 border-primary/50 text-primary/80 hover:bg-primary/10 hover:text-primary">
-            Detection Thresholds
+            Detection Thresholds / সনাক্তকরণ থ্রেশহোল্ড
         </Button>
         <Button variant="outline" className="h-12 px-6 bg-primary/80 text-primary-foreground hover:bg-primary">
-            Running Simulations
+            Running Simulations / সিমুলেশন চলছে
         </Button>
       </div>
     </div>

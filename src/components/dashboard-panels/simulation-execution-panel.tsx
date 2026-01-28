@@ -8,7 +8,7 @@ export default function SimulationExecutionPanel() {
     return (
         <Card className="bg-card/50 backdrop-blur-sm h-full flex flex-col border-primary/20">
             <CardHeader>
-                <CardTitle className="text-lg font-light tracking-wider">Simulation Execution</CardTitle>
+                <CardTitle className="text-lg font-light tracking-wider">Simulation Execution / সিমুলেশন التنفيذ</CardTitle>
             </CardHeader>
             <CardContent className="flex-grow flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
@@ -24,7 +24,7 @@ export default function SimulationExecutionPanel() {
                             >
                                 <div className="flex items-center gap-3">
                                      <span className="text-muted-foreground">{index + 1}</span>
-                                    <label htmlFor={`sim-exec-${scenario.id}`} className="font-medium cursor-pointer">{scenario.name}</label>
+                                    <label htmlFor={`sim-exec-${scenario.id}`} className="font-medium cursor-pointer">{scenario.nameBn} / {scenario.name}</label>
                                 </div>
                                 <Checkbox
                                     id={`sim-exec-${scenario.id}`}
@@ -37,7 +37,7 @@ export default function SimulationExecutionPanel() {
                 </div>
                  <div className="flex-grow flex flex-col items-center justify-center text-center p-4 border-2 border-dashed rounded-lg border-primary/20">
                     <Network className="h-16 w-16 text-muted-foreground" />
-                    <p className="mt-2 text-sm text-muted-foreground">Response Flow</p>
+                    <p className="mt-2 text-sm text-muted-foreground">Response Flow / প্রতিক্রিয়া প্রবাহ</p>
                 </div>
             </CardContent>
         </Card>

@@ -29,26 +29,26 @@ export default function AuditView() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-            <CardTitle>Simulation Audit Trail</CardTitle>
+            <CardTitle>Simulation Audit Trail / সিমুলেশন অডিট ট্রেল</CardTitle>
             <CardDescription>
-            A verifiable log of all simulation activities for compliance and review.
+            A verifiable log of all simulation activities for compliance and review. / সম্মতি এবং পর্যালোচনার জন্য সমস্ত সিমুলেশন কার্যকলাপের একটি যাচাইযোগ্য লগ।
             </CardDescription>
         </div>
         <Button>
             <Download className="mr-2 h-4 w-4" />
-            Download PDF
+            Download PDF / পিডিএফ ডাউনলোড করুন
         </Button>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Simulation ID</TableHead>
-              <TableHead>Attack Type</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Anomaly Score</TableHead>
-              <TableHead>Outcome</TableHead>
+              <TableHead>Simulation ID / সিমুলেশন আইডি</TableHead>
+              <TableHead>Attack Type / আক্রমণের ধরন</TableHead>
+              <TableHead>Date / তারিখ</TableHead>
+              <TableHead>Status / অবস্থা</TableHead>
+              <TableHead>Anomaly Score / অ্যানোমালি স্কোর</TableHead>
+              <TableHead>Outcome / ফলাফল</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

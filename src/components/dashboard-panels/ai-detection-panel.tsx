@@ -13,11 +13,11 @@ export default function AiDetectionPanel() {
     return (
         <Card className="bg-card/50 backdrop-blur-sm h-full flex flex-col border-primary/20">
             <CardHeader>
-                <CardTitle className="text-lg font-light tracking-wider">Mathematical Thresholds</CardTitle>
+                <CardTitle className="text-lg font-light tracking-wider">Mathematical Thresholds / গাণিতিক থ্রেশহোল্ড</CardTitle>
             </CardHeader>
             <CardContent className="flex-grow flex flex-col justify-between space-y-4">
                 <div>
-                    <p className="text-sm font-semibold">Packet Entropy</p>
+                    <p className="text-sm font-semibold">Packet Entropy / প্যাকেট এনট্রপি</p>
                     <div className="h-20">
                         <ResponsiveContainer width="100%" height="100%">
                             <AreaChart data={data}>
@@ -35,10 +35,10 @@ export default function AiDetectionPanel() {
 
                 <div className="flex items-center justify-between">
                     <div className="space-y-2">
-                        <p className="text-sm font-semibold">Feature Taxonomy</p>
+                        <p className="text-sm font-semibold">Feature Taxonomy / বৈশিষ্ট্য শ্রেণীবিন্যাস</p>
                         <p className="text-xs text-muted-foreground">1-to-many relationship</p>
                         <p className="text-xs text-muted-foreground">1-1 attribution</p>
-                        <p className="text-sm font-semibold mt-4">Auditability</p>
+                        <p className="text-sm font-semibold mt-4">Auditability / নিরীক্ষাযোগ্যতা</p>
                          <p className="font-mono text-sm text-primary">I = 0.85 * 3S + 8/n = V</p>
                     </div>
                     <div className="flex flex-col items-center space-y-4">

@@ -51,7 +51,7 @@ export default function AppSidebar() {
               <SidebarMenuButton asChild isActive={pathname === '/'}>
                 <Link href="/">
                   <Home />
-                  <span>Home</span>
+                  <span>Home / হোম</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -59,7 +59,7 @@ export default function AppSidebar() {
               <SidebarMenuButton asChild isActive={pathname === '/dashboard'}>
                  <Link href="/dashboard">
                   <LayoutGrid />
-                  <span>Dashboard</span>
+                  <span>Dashboard / ড্যাশবোর্ড</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -67,7 +67,7 @@ export default function AppSidebar() {
               <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/marketplace')}>
                  <Link href="/dashboard/marketplace">
                   <Store />
-                  <span>Marketplace</span>
+                  <span>Marketplace / মার্কেটপ্লেস</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -75,7 +75,7 @@ export default function AppSidebar() {
               <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/audit')}>
                  <Link href="/dashboard/audit">
                   <FileText />
-                  <span>Audit Trail</span>
+                  <span>Audit Trail / অডিট ট্রেল</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -98,9 +98,9 @@ export default function AppSidebar() {
               <AvatarFallback>S</AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
-              <span className="text-sm font-semibold">Sheikh</span>
+              <span className="text-sm font-semibold">Sheikh / শেখ</span>
               <span className="text-xs text-muted-foreground">
-                Auditor
+                Auditor / অডিটর
               </span>
             </div>
           </div>
